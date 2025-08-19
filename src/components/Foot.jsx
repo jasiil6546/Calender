@@ -28,7 +28,7 @@ const Foot = () => {
         <Toolbar sx={{ 
           justifyContent: "space-between",
           bgcolor: footerColor,
-          color: footerColor === "#ff6200" ? "#fff" : "#000" // Adjust text color based on bg
+          color: footerColor === "#141e30" ? "#ffffffff" :"rgba(0, 0, 0, 1)" 
         }}>
           <Typography variant="body1">
             © 2025 My Calendar
@@ -38,7 +38,7 @@ const Foot = () => {
               control={
                 <Switch
                   size="lg"
-                  checked={footerColor === "#00ff1a"}
+                  checked={footerColor === "#35577d"}
                   onChange={toggleFooterColor}
                   slotProps={{
                     input: { "aria-label": "Dark mode" },
