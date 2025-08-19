@@ -7,39 +7,53 @@ import FormGroup from "@mui/material/FormGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Switch from "@mui/joy/Switch"; // Joy UI Switch
 import DarkMode from "@mui/icons-material/DarkMode";
-import { FooterContext } from "../context/FooterContext"; // adjust path
+import { FooterContext } from "../context/FooterContext";
 
 const Foot = () => {
   const { footerColor, toggleFooterColor } = useContext(FooterContext);
 
   return (
-    <Box sx={{ flexGrow: 1, bgcolor: footerColor }}>
+    <Box sx={{ flexGrow: 0, bgcolor: footerColor }}>
       <AppBar
         position="fixed"
-        color="primary"            
-        sx={{ top: "auto", bottom: 0, paddingY: 1,bgcolor: footerColor}}
+        color="primary"
+        sx={{ 
+          top: "auto", 
+          bottom: 0, 
+          paddingY: 1,
+          bgcolor: footerColor,
+          boxShadow: 'none' // Remove shadow if desired
+        }}
       >
-        <Toolbar sx={{ justifyContent: "space-between",bgcolor: footerColor}}>
-         <Typography variant="body1">
-  © 2025 My Calendar
-</Typography>
+        <Toolbar sx={{ 
+          justifyContent: "space-between",
+          bgcolor: footerColor,
+          color: footerColor === "#ff6200" ? "#fff" : "#000" // Adjust text color based on bg
+        }}>
+          <Typography variant="body1">
+            © 2025 My Calendar
+          </Typography>
           <FormGroup>
             <FormControlLabel
               control={
                 <Switch
                   size="lg"
-                  checked={footerColor === "white"}
+                  checked={footerColor === "#00ff1a"}
                   onChange={toggleFooterColor}
                   slotProps={{
                     input: { "aria-label": "Dark mode" },
                     thumb: {
-                      children: <DarkMode />,
+                      children: <DarkMode fontSize="small" />,
                     },
                   }}
-                  sx={{ "--Switch-thumbSize": "16px" }}
+                  sx={{ 
+                    "--Switch-thumbSize": "16px",
+                    "--Switch-trackWidth": "40px",
+                    "--Switch-trackHeight": "24px"
+                  }}
                 />
               }
-              
+             
             />
           </FormGroup>
         </Toolbar>
